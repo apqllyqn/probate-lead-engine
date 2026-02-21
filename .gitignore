@@ -1,0 +1,27 @@
+# Data files (too large for git)
+data/*.db
+data/*.zip
+data/*.txt
+
+# Output exports
+output/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Test artifacts
+test_enrich.py

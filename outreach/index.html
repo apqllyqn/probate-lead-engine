@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probate Lead Engine — Outreach Content System</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --surface-alt: #f5f3f0;
+    --border: #e8e4df;
+    --border-light: #f0ece7;
+    --text: #2c2825;
+    --text-soft: #6b6560;
+    --text-muted: #9e9792;
+    --accent: #7c6a5b;
+    --accent-light: #a8977f;
+    --accent-bg: #f0ece7;
+    --phase1: #6b8f71;
+    --phase1-bg: #eef4ef;
+    --phase2: #7a7eb5;
+    --phase2-bg: #eeeff6;
+    --phase3: #b5894a;
+    --phase3-bg: #f6f0e6;
+    --phase4: #9e6b6b;
+    --phase4-bg: #f4eded;
+    --attorney: #5b7c8a;
+    --attorney-bg: #ebf1f4;
+    --mail: #c4956a;
+    --mail-bg: #fdf1e7;
+    --email-c: #7a7eb5;
+    --email-bg: #eeeef8;
+    --call-c: #6b8f71;
+    --call-bg: #eaf3eb;
+    --sms-c: #b5894a;
+    --sms-bg: #f6f0e4;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    padding: 72px 0 56px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--text-soft);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 40px 0 56px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-num { font-size: 26px; font-weight: 700; color: var(--accent); }
+  .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 2px; }
+
+  /* Sections */
+  .phase-section {
+    margin-bottom: 64px;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+  .phase-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .phase-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  .phase-header .phase-days {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-left: auto;
+    font-weight: 500;
+  }
+
+  /* Touch block */
+  .touch {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .touch-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border-light);
+    background: var(--surface-alt);
+  }
+  .touch-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 3px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .touch-title {
+    font-size: 16px;
+    font-weight: 600;
+    flex: 1;
+  }
+  .touch-channel {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .ch-mail { background: var(--mail-bg); color: var(--mail); }
+  .ch-email { background: var(--email-bg); color: var(--email-c); }
+  .ch-call { background: var(--call-bg); color: var(--call-c); }
+  .ch-sms { background: var(--sms-bg); color: var(--sms-c); }
+
+  .touch-meta {
+    padding: 14px 24px;
+    display: flex;
+    gap: 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .touch-meta span { display: flex; align-items: center; gap: 5px; }
+  .touch-meta strong { color: var(--text-soft); font-weight: 500; }
+
+  .touch-body { padding: 24px; }
+
+  /* Letter content */
+  .letter-content {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--text);
+    max-width: 640px;
+    padding: 28px 32px;
+    background: #fefdfb;
+    border: 1px solid #ede9e3;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+  }
+  .letter-content p { margin-bottom: 14px; }
+  .letter-content p:last-child { margin-bottom: 0; }
+  .letter-content .sig {
+    margin-top: 20px;
+    padding-top: 0;
+  }
+  .letter-content ul {
+    margin: 10px 0 10px 20px;
+    list-style: disc;
+  }
+  .letter-content li { margin-bottom: 4px; }
+  .letter-content .placeholder {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  /* Variants accordion */
+  .variants { margin-top: 20px; }
+  .variant-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-soft);
+    width: 100%;
+    text-align: left;
+    transition: background 0.15s;
+  }
+  .variant-toggle:hover { background: var(--accent-bg); }
+  .variant-toggle .arrow {
+    margin-left: auto;
+    transition: transform 0.2s;
+    font-size: 11px;
+  }
+  .variant-toggle.open .arrow { transform: rotate(90deg); }
+  .variant-content {
+    display: none;
+    padding: 16px 0 0;
+  }
+  .variant-content.open { display: block; }
+  .variant-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin: 20px 0 10px;
+  }
+  .variant-label:first-child { margin-top: 0; }
+
+  /* Script blocks */
+  .script-block {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .script-block h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .script-line {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  .script-direction {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: normal;
+    margin-bottom: 8px;
+  }
+
+  /* Objection cards */
+  .objection-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .objection-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .objection-card .why {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .objection-card .response {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    font-style: italic;
+    padding-left: 14px;
+    border-left: 2px solid var(--accent-bg);
+  }
+
+  /* Postcard mock */
+  .postcard-mock {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .postcard-side {
+    background: #fefdfb;
+    border: 1px solid #ede9e3;
+    border-radius: var(--radius-sm);
+    padding: 24px;
+  }
+  .postcard-side h4 {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .postcard-headline {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+    text-align: center;
+    padding: 32px 16px;
+  }
+  .postcard-body {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  .postcard-body .sig { margin-top: 14px; }
+
+  /* Subject line */
+  .subject-line {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface-alt);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .subject-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+  }
+
+  /* Compliance footer in emails */
+  .email-footer {
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 16px;
+    line-height: 1.6;
+  }
+
+  /* Tone rules bar */
+  .tone-rules {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 56px;
+    box-shadow: var(--shadow-sm);
+  }
+  .tone-rules h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .tone-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tone-item {
+    font-size: 13px;
+    color: var(--text-soft);
+    padding: 8px 12px;
+    background: var(--surface-alt);
+    border-radius: 6px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .tone-item .num {
+    color: var(--accent-light);
+    font-weight: 600;
+    font-size: 11px;
+    min-width: 16px;
+  }
+
+  /* Section divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 56px 0;
+  }
+
+  /* SMS mock */
+  .sms-mock {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  .sms-bubble {
+    background: #e8f5e9;
+    border-radius: 18px 18px 4px 18px;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .sms-time {
+    text-align: right;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  .footer-brand { font-weight: 600; color: var(--accent); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 28px; }
+    .stats-bar { grid-template-columns: repeat(3, 1fr); }
+    .tone-grid { grid-template-columns: 1fr; }
+    .postcard-mock { grid-template-columns: 1fr; }
+    .phase-header { flex-wrap: wrap; }
+    .phase-header .phase-days { margin-left: 28px; width: 100%; }
+  }
+
+  @media print {
+    body { background: white; }
+    .touch { break-inside: avoid; }
+    .variant-content { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">Probate Lead Engine</div>
+    <h1>Outreach Content System</h1>
+    <p>Complete campaign copy for a 14-touch, 365-day outreach sequence targeting Harris County probate leads. Every word. Every channel. Every variant.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-card"><div class="stat-num">14</div><div class="stat-label">Touches</div></div>
+    <div class="stat-card"><div class="stat-num">365</div><div class="stat-label">Day Sequence</div></div>
+    <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Channels</div></div>
+    <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Case Variants</div></div>
+    <div class="stat-card"><div class="stat-num">22</div><div class="stat-label">Content Files</div></div>
+  </div>
+
+  <!-- Tone Rules -->
+  <div class="tone-rules">
+    <h3>Tone Rules &mdash; Enforced Across All Content</h3>
+    <div class="tone-grid">
+      <div class="tone-item"><span class="num">01</span> Lead with empathy &mdash; acknowledge the loss before any business</div>
+      <div class="tone-item"><span class="num">02</span> Never mention the decedent's name in outreach</div>
+      <div class="tone-item"><span class="num">03</span> Never reference probate case numbers or court details</div>
+      <div class="tone-item"><span class="num">04</span> Never say "I buy houses" or "cash for houses" in initial touches</div>
+      <div class="tone-item"><span class="num">05</span> Never use urgency language ("ACT NOW", "LIMITED TIME")</div>
+      <div class="tone-item"><span class="num">06</span> Never mention monitoring probate records</div>
+      <div class="tone-item"><span class="num">07</span> Use "the property" not "your inheritance" &mdash; neutral language</div>
+      <div class="tone-item"><span class="num">08</span> Position as problem-solving, not opportunistic</div>
+      <div class="tone-item"><span class="num">09</span> Every touch includes a no-pressure exit ramp</div>
+      <div class="tone-item"><span class="num">10</span> Respect the timeline &mdash; probate takes 6&ndash;18 months</div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PHASE 1: INTRODUCTION -->
+  <!-- ============================================ -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-dot" style="background: var(--phase1);"></div>
+      <h2>Phase 1 &mdash; Introduction</h2>
+      <div class="phase-days">Days 30&ndash;60</div>
+    </div>
+
+    <!-- Touch 1 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 30</span>
+        <span class="touch-title">Empathy Introduction Letter</span>
+        <span class="touch-channel ch-mail">Letter</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> First contact. Empathy only. No pitch.</span>
+        <span><strong>File:</strong> letters/touch01-intro.md</span>
+      </div>
+      <div class="touch-body">
+        <div class="letter-content">
+          <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+          <p>I hope this letter finds you well, all things considered. I know this may be an especially difficult time, and I want you to know that I'm reaching out with the utmost respect.</p>
+          <p>My name is <span class="placeholder">[Your Name]</span>, and I help families in the Houston area who find themselves managing property during challenging transitions. I understand that dealing with a property at <span class="placeholder">{{property_address}}</span> may not be your top priority right now &mdash; and it doesn't need to be.</p>
+          <p>I simply wanted to introduce myself in case you ever need someone to talk to about the property. Whether you're thinking about keeping it, renting it, or exploring other options, I'm happy to be a resource &mdash; no pressure, no obligation.</p>
+          <p>If now is not the right time, I completely understand. This letter is simply an open door.</p>
+          <p>Wishing you and your family peace during this time.</p>
+          <p class="sig">Warm regards,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+        </div>
+
+        <div class="variants">
+          <button class="variant-toggle" onclick="toggleVariants(this)">
+            View 4 case-type variants
+            <span class="arrow">&#9654;</span>
+          </button>
+          <div class="variant-content">
+            <div class="variant-label">Muniment of Title</div>
+            <div class="letter-content">
+              <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+              <p>I hope this letter finds you well. I understand this may be a difficult time, and I want to reach out with care and respect.</p>
+              <p>My name is <span class="placeholder">[Your Name]</span>. I work with families in Houston who are navigating property matters during times of transition. I know the title process can move quickly, and I wanted to introduce myself early in case you'd find it helpful to have someone familiar with these situations available to talk.</p>
+              <p>There's no rush and no pressure &mdash; I just want you to know I'm here if you ever want to explore your options for the property at <span class="placeholder">{{property_address}}</span>.</p>
+              <p>Take all the time you need.</p>
+              <p class="sig">Warm regards,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+            </div>
+
+            <div class="variant-label">Dependent Administration</div>
+            <div class="letter-content">
+              <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+              <p>I hope you're doing as well as can be expected. I know you may be managing a lot right now, and I don't want to add to that &mdash; only to offer a hand if it's ever useful.</p>
+              <p>My name is <span class="placeholder">[Your Name]</span>, and I work with families in the Houston area who are dealing with property during transitions. I understand that when court oversight is involved, things can take time and feel complicated. That's okay.</p>
+              <p>Whenever the time is right &mdash; whether that's weeks or months from now &mdash; I'd welcome the chance to be a resource to you regarding the property at <span class="placeholder">{{property_address}}</span>.</p>
+              <p>No pressure at all. I just wanted to put my name on your radar.</p>
+              <p class="sig">Wishing your family well,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+            </div>
+
+            <div class="variant-label">Heirship</div>
+            <div class="letter-content">
+              <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+              <p>I hope this letter finds you in good spirits, all things considered. I know this is a time of transition, and I want to reach out with nothing but respect.</p>
+              <p>My name is <span class="placeholder">[Your Name]</span>. I help families in Houston who are working through property decisions &mdash; especially when multiple family members are involved. I understand these situations take time, and that's perfectly fine.</p>
+              <p>I'm reaching out simply to introduce myself. If you or your family ever want to discuss the property at <span class="placeholder">{{property_address}}</span>, I'm happy to share what I know about the options available &mdash; no obligation, no timeline.</p>
+              <p>There's no rush. I'm here when and if you're ready.</p>
+              <p class="sig">Warm regards,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+            </div>
+
+            <div class="variant-label">Small Estate</div>
+            <div class="letter-content">
+              <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+              <p>I hope you're doing well. I know transitions like these are never easy, and I wanted to reach out respectfully.</p>
+              <p>My name is <span class="placeholder">[Your Name]</span>, and I work with families in the Houston area who are managing property matters. I understand you may be working through things related to the property at <span class="placeholder">{{property_address}}</span>, and I wanted to let you know I'm available if you'd ever like to talk through your options.</p>
+              <p>No pressure and no expectation. Just an open door.</p>
+              <p class="sig">Take care,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch 2 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 44</span>
+        <span class="touch-title">Follow-Up Postcard</span>
+        <span class="touch-channel ch-mail">Postcard</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Second impression. Brief, warm, reinforces name.</span>
+        <span><strong>Format:</strong> 6" &times; 9" oversized</span>
+      </div>
+      <div class="touch-body">
+        <div class="postcard-mock">
+          <div class="postcard-side">
+            <h4>Front</h4>
+            <div class="postcard-headline">&ldquo;Just checking in.&rdquo;</div>
+          </div>
+          <div class="postcard-side">
+            <h4>Back</h4>
+            <div class="postcard-body">
+              <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+              <p>I sent you a letter recently about the property at <span class="placeholder">{{property_address}}</span>. I just wanted you to know that my offer to help still stands &mdash; whenever you're ready, if ever.</p>
+              <p>No pressure. Just a resource if you need one.</p>
+              <p class="sig">&mdash; <span class="placeholder">[Your Name]</span><br><span class="placeholder">[Phone]</span> | <span class="placeholder">[Email]</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="variants">
+          <button class="variant-toggle" onclick="toggleVariants(this)">View 4 case-type variants <span class="arrow">&#9654;</span></button>
+          <div class="variant-content">
+            <div class="variant-label">Muniment of Title</div>
+            <div class="letter-content"><p><span class="placeholder">{{personal_rep_first}}</span>,</p><p>I reached out recently about the property at <span class="placeholder">{{property_address}}</span>. I know the title process can move quickly &mdash; if you'd like to talk about your options, I'm just a phone call away.</p><p class="sig">&mdash; <span class="placeholder">[Your Name]</span><br><span class="placeholder">[Phone]</span> | <span class="placeholder">[Email]</span></p></div>
+
+            <div class="variant-label">Dependent Administration</div>
+            <div class="letter-content"><p><span class="placeholder">{{personal_rep_first}}</span>,</p><p>Following up on my recent letter. I understand the process takes time, and there's no rush. Just wanted you to know I'm here if you need someone to talk to about the property at <span class="placeholder">{{property_address}}</span>.</p><p class="sig">&mdash; <span class="placeholder">[Your Name]</span><br><span class="placeholder">[Phone]</span> | <span class="placeholder">[Email]</span></p></div>
+
+            <div class="variant-label">Heirship</div>
+            <div class="letter-content"><p><span class="placeholder">{{personal_rep_first}}</span>,</p><p>I wrote to you recently about the property at <span class="placeholder">{{property_address}}</span>. I know family situations take time. Whenever you're ready to explore options &mdash; for the whole family &mdash; I'm here.</p><p class="sig">&mdash; <span class="placeholder">[Your Name]</span><br><span class="placeholder">[Phone]</span> | <span class="placeholder">[Email]</span></p></div>
+
+            <div class="variant-label">Small Estate</div>
+            <div class="letter-content"><p><span class="placeholder">{{personal_rep_first}}</span>,</p><p>Just following up on my letter about the property at <span class="placeholder">{{property_address}}</span>. If you'd like to talk about a quick and easy resolution, give me a call anytime.</p><p class="sig">&mdash; <span class="placeholder">[Your Name]</span><br><span class="placeholder">[Phone]</span> | <span class="placeholder">[Email]</span></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch 3 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 51</span>
+        <span class="touch-title">Initial Call Script</span>
+        <span class="touch-channel ch-call">Call</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Warm call referencing letter. Listen first.</span>
+        <span><strong>File:</strong> calls/script-initial.md</span>
+      </div>
+      <div class="touch-body">
+        <div class="script-block">
+          <h4>Opening</h4>
+          <div class="script-line">"Hi, may I speak with {{personal_rep_first}}?"</div>
+          <div class="script-direction">If they confirm:</div>
+          <div class="script-line">"Hi {{personal_rep_first}}, my name is [Your Name] with [Company Name]. I sent you a letter recently about a property on {{property_address}}. I just wanted to follow up briefly &mdash; is this an okay time to talk for a minute?"</div>
+        </div>
+        <div class="script-block">
+          <h4>If They're Engaged</h4>
+          <div class="script-line">"I appreciate that. I'll keep this short. I work with families in the area who are managing property during transitions. I reached out because I wanted to see if you had any questions about the property or if there's anything I can help with."</div>
+          <div class="script-direction">Then listen. Gather info naturally:</div>
+          <div class="script-line" style="font-style: normal; font-family: 'Inter', sans-serif; font-size: 13px; color: var(--text-soft);">
+            1. "Have you had a chance to visit the property recently?"<br>
+            2. "Is anyone currently living there or looking after it?"<br>
+            3. "Do you have a sense of what you'd like to do with it long-term?"<br>
+            4. "Are there other family members involved in the decision?"<br>
+            5. "Is there a timeline you're working with?"
+          </div>
+        </div>
+        <div class="script-block">
+          <h4>Closing (If Interested)</h4>
+          <div class="script-line">"Great &mdash; I'd love to set up a time when we can talk in more detail, maybe after you've had a chance to think about it. Would [day] work for a follow-up call?"</div>
+        </div>
+        <div class="script-block">
+          <h4>Closing (Not Interested)</h4>
+          <div class="script-line">"I understand completely, and I appreciate you taking the time to talk. If anything ever changes, please don't hesitate to reach out. I'll leave my number with you: [Phone]. Take care."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PHASE 2: EDUCATION -->
+  <!-- ============================================ -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-dot" style="background: var(--phase2);"></div>
+      <h2>Phase 2 &mdash; Education</h2>
+      <div class="phase-days">Days 60&ndash;120</div>
+    </div>
+
+    <!-- Touch 4 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 60</span>
+        <span class="touch-title">Carrying Costs Letter</span>
+        <span class="touch-channel ch-mail">Letter</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Financial reality of holding vacant property.</span>
+        <span><strong>File:</strong> letters/touch04-carrying-costs.md</span>
+      </div>
+      <div class="touch-body">
+        <div class="letter-content">
+          <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+          <p>I reached out a few weeks ago and wanted to follow up briefly. I hope you and your family are doing well.</p>
+          <p>One thing I've seen families deal with is the ongoing cost of maintaining a property while they work through everything. It's one of those things that can catch people off guard. For a property like the one at <span class="placeholder">{{property_address}}</span>, the monthly carrying costs can add up:</p>
+          <ul>
+            <li>Property taxes: roughly $<span class="placeholder">{{annual_tax_estimate}}</span> per year</li>
+            <li>Insurance, lawn care, and basic upkeep</li>
+            <li>Utilities to keep pipes and systems in order</li>
+          </ul>
+          <p>That can come out to around <strong>$<span class="placeholder">{{monthly_carry_cost}}</span> every month</strong> &mdash; even if no one is living there.</p>
+          <p>I'm not sharing this to create any pressure. I just know from experience that many families aren't aware of these costs until the bills start arriving. If you'd like to talk through your options &mdash; whether that's keeping the property, renting it, or selling &mdash; I'm happy to help you think it through.</p>
+          <p>As always, no obligation and no rush.</p>
+          <p class="sig">Best,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+        </div>
+
+        <div class="variants">
+          <button class="variant-toggle" onclick="toggleVariants(this)">View 4 case-type variants <span class="arrow">&#9654;</span></button>
+          <div class="variant-content">
+            <div class="variant-label">Muniment of Title</div>
+            <div class="letter-content">
+              <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+              <p>I hope things are going smoothly with the title process. I wanted to follow up on my earlier letter with something I thought might be helpful.</p>
+              <p>Even during a straightforward title transfer, the carrying costs on a property can add up quickly &mdash; taxes, insurance, and basic maintenance at <span class="placeholder">{{property_address}}</span> could run around <strong>$<span class="placeholder">{{monthly_carry_cost}}</span> per month</strong>.</p>
+              <p>Since your situation may resolve faster than most, now could be a good time to think about what you'd like to do with the property. I'm happy to walk through the options with you if that would be useful.</p>
+              <p>No pressure &mdash; just trying to be helpful.</p>
+              <p class="sig">Best,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+            </div>
+
+            <div class="variant-label">Dependent Administration</div>
+            <div class="letter-content">
+              <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+              <p>I hope things are progressing well. I understand the court process has its own timeline, and I respect that.</p>
+              <p>In the meantime, I wanted to share something practical: the monthly costs of maintaining a property can accumulate while the administration works through the courts. For a property like <span class="placeholder">{{property_address}}</span>, that might be around <strong>$<span class="placeholder">{{monthly_carry_cost}}</span> per month</strong> in taxes, insurance, and upkeep.</p>
+              <p>I know you may not be in a position to make decisions about the property just yet &mdash; and that's perfectly fine. But it can be helpful to start thinking about options so you're ready when the time comes.</p>
+              <p>I'm here if you'd like to talk it through.</p>
+              <p class="sig">Best,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+            </div>
+
+            <div class="variant-label">Heirship</div>
+            <div class="letter-content">
+              <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+              <p>I hope you and your family are doing well. I wanted to follow up on my earlier letter with some information that might be useful as things unfold.</p>
+              <p>When a property like <span class="placeholder">{{property_address}}</span> sits unoccupied, the costs continue &mdash; taxes, insurance, and maintenance can add up to around <strong>$<span class="placeholder">{{monthly_carry_cost}}</span> per month</strong>. When there are multiple family members involved, figuring out how to share or manage those costs can be an added challenge.</p>
+              <p>I've worked with families in similar situations, and I'm happy to share what I've learned about the different paths forward &mdash; no obligation to anyone.</p>
+              <p>Whenever the time is right for your family, I'm here.</p>
+              <p class="sig">Best,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+            </div>
+
+            <div class="variant-label">Small Estate</div>
+            <div class="letter-content">
+              <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+              <p>Just a quick follow-up to my earlier note. I hope things are going smoothly.</p>
+              <p>I wanted to mention that even a smaller property can cost a few hundred dollars a month to maintain &mdash; taxes, insurance, and upkeep on <span class="placeholder">{{property_address}}</span> can add up over time.</p>
+              <p>If you're thinking about what to do with the property, I'm happy to chat about your options. It might be simpler than you think.</p>
+              <p class="sig">Best,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch 5 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 90</span>
+        <span class="touch-title">Social Proof Postcard</span>
+        <span class="touch-channel ch-mail">Postcard</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Build trust through testimonial.</span>
+        <span><strong>Format:</strong> 6" &times; 9" oversized</span>
+      </div>
+      <div class="touch-body">
+        <div class="postcard-mock">
+          <div class="postcard-side">
+            <h4>Front</h4>
+            <div class="postcard-headline" style="font-size: 16px; line-height: 1.6; padding: 24px 16px;">&ldquo;I didn't know what to do with my mom's house. <span class="placeholder">[Your Name]</span> made it simple and treated our family with respect. I wish I'd called sooner.&rdquo;<br><br><span style="font-size: 13px; color: var(--text-muted); font-style: italic;">&mdash; Family in Houston</span></div>
+          </div>
+          <div class="postcard-side">
+            <h4>Back</h4>
+            <div class="postcard-body">
+              <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+              <p>I work with families in situations just like yours. The family above had inherited a property and wasn't sure what to do &mdash; we helped them find a solution that worked on their timeline.</p>
+              <p>If you're thinking about the property at <span class="placeholder">{{property_address}}</span>, I'd love the chance to help.</p>
+              <p class="sig">&mdash; <span class="placeholder">[Your Name]</span><br><span class="placeholder">[Phone]</span> | <span class="placeholder">[Email]</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch 6 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 100</span>
+        <span class="touch-title">Voicemail Drop</span>
+        <span class="touch-channel ch-call">Voicemail</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Brief, professional. One callback CTA.</span>
+        <span><strong>Duration:</strong> ~25 seconds</span>
+      </div>
+      <div class="touch-body">
+        <div class="script-block">
+          <h4>Script (~25 seconds)</h4>
+          <div class="script-line">"Hi {{personal_rep_first}}, this is [Your Name] with [Company Name]. I sent you a letter recently about a property on {{property_address}}, and I was just calling to follow up. If you'd like to talk about your options, you can reach me at [Phone]. Again, that's [Phone]. No pressure at all &mdash; just here if you need me. Have a great day."</div>
+        </div>
+        <div class="script-block">
+          <h4>Short A/B Variant (~15 seconds)</h4>
+          <div class="script-line">"Hi {{personal_rep_first}}, this is [Your Name]. I'm following up about the property on {{property_address}}. You can reach me at [Phone]. Take care."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch 7 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 105</span>
+        <span class="touch-title">Introduction Email</span>
+        <span class="touch-channel ch-email">Email</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Soft digital intro. CAN-SPAM compliant.</span>
+        <span><strong>Requires:</strong> Skip-trace email</span>
+      </div>
+      <div class="touch-body">
+        <div class="subject-line">
+          <span class="subject-label">Subject:</span> A question about <span class="placeholder">{{property_address}}</span>
+        </div>
+        <div class="letter-content">
+          <p>Hi <span class="placeholder">{{personal_rep_first}}</span>,</p>
+          <p>My name is <span class="placeholder">[Your Name]</span> with <span class="placeholder">[Company Name]</span>. I work with families in the Houston area who are managing property during difficult transitions.</p>
+          <p>I wanted to reach out about the property at <span class="placeholder">{{property_address}}</span>. I understand you may be dealing with a lot right now, and I don't want to add to that &mdash; I simply wanted to let you know that I'm available as a resource if you ever have questions about your options.</p>
+          <p>Whether you're thinking about keeping the property, renting it, or selling, I'm happy to talk through what each path looks like &mdash; no obligation, no pressure.</p>
+          <p>If now isn't the right time, I completely understand. Just reply to this email whenever you're ready, or give me a call at <span class="placeholder">[Phone]</span>.</p>
+          <p>Wishing you well,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span></p>
+          <div class="email-footer">
+            <span class="placeholder">[Company Name]</span> &middot; <span class="placeholder">[Physical Address]</span>, <span class="placeholder">[City, State ZIP]</span><br>
+            Don't want to hear from us? Reply "unsubscribe" and we'll remove you immediately.<br>
+            This is a commercial message from <span class="placeholder">[Company Name]</span>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PHASE 3: NURTURE -->
+  <!-- ============================================ -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-dot" style="background: var(--phase3);"></div>
+      <h2>Phase 3 &mdash; Nurture</h2>
+      <div class="phase-days">Days 120&ndash;195</div>
+    </div>
+
+    <!-- Touch 8 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 120</span>
+        <span class="touch-title">Problem-Solving Letter</span>
+        <span class="touch-channel ch-mail">Letter</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Position as someone who handles complex situations.</span>
+        <span><strong>File:</strong> letters/touch08-problem-solving.md</span>
+      </div>
+      <div class="touch-body">
+        <div class="letter-content">
+          <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+          <p>I've written to you a couple of times now, and I understand if the property at <span class="placeholder">{{property_address}}</span> hasn't been top of mind. These things take time, and there's no right or wrong pace.</p>
+          <p>I'm reaching out once more because I've found that by this point, many families start running into questions:</p>
+          <ul>
+            <li>What if the property needs repairs I can't afford?</li>
+            <li>What if there are unpaid bills or liens?</li>
+            <li>What if I just don't have the time or energy to deal with this right now?</li>
+          </ul>
+          <p>These are all normal &mdash; and they all have solutions. I work with families in these exact situations regularly, and I'm comfortable with properties in any condition, with any complications. That's what I do.</p>
+          <p>If any of this resonates, I'd welcome a conversation. Even if you're not ready to do anything yet, sometimes it helps just to know what the options are.</p>
+          <p>And if now is still not the right time, that's okay too. I'll be here.</p>
+          <p class="sig">Sincerely,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch 9 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 150</span>
+        <span class="touch-title">Quarterly Nurture Postcard</span>
+        <span class="touch-channel ch-mail">Postcard</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Stay present without being heavy.</span>
+        <span><strong>Also used:</strong> Quarterly nurture after Day 450</span>
+      </div>
+      <div class="touch-body">
+        <div class="postcard-mock">
+          <div class="postcard-side">
+            <h4>Front</h4>
+            <div class="postcard-headline">&ldquo;Still here if you need me.&rdquo;</div>
+          </div>
+          <div class="postcard-side">
+            <h4>Back</h4>
+            <div class="postcard-body">
+              <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+              <p>Just a quick note to let you know I'm still available if you'd like to talk about the property at <span class="placeholder">{{property_address}}</span>.</p>
+              <p>Whether you're ready to explore your options or just have a question, I'm a phone call away. No pressure &mdash; just checking in.</p>
+              <p class="sig">&mdash; <span class="placeholder">[Your Name]</span><br><span class="placeholder">[Phone]</span> | <span class="placeholder">[Email]</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch 10 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 165</span>
+        <span class="touch-title">Follow-Up Email</span>
+        <span class="touch-channel ch-email">Email</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Carrying cost angle via email.</span>
+        <span><strong>File:</strong> emails/email02-followup.md</span>
+      </div>
+      <div class="touch-body">
+        <div class="subject-line">
+          <span class="subject-label">Subject:</span> Re: A question about <span class="placeholder">{{property_address}}</span>
+        </div>
+        <div class="letter-content">
+          <p>Hi <span class="placeholder">{{personal_rep_first}}</span>,</p>
+          <p>I reached out a while back about the property at <span class="placeholder">{{property_address}}</span> and wanted to follow up with something I thought might be useful.</p>
+          <p>One thing that often catches families off guard is the cost of holding a property &mdash; even if no one is living there. Between property taxes, insurance, and basic maintenance, a property like yours could be running around <strong>$<span class="placeholder">{{monthly_carry_cost}}</span> per month</strong>.</p>
+          <p>I'm not saying this to pressure you. I just want you to have the numbers so you can make an informed decision, whatever that decision is.</p>
+          <p>If you'd like to talk through your options, I'm here. Reply to this email or call me at <span class="placeholder">[Phone]</span>.</p>
+          <p>Best,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span></p>
+          <div class="email-footer">
+            <span class="placeholder">[Company Name]</span> &middot; <span class="placeholder">[Physical Address]</span>, <span class="placeholder">[City, State ZIP]</span><br>
+            Don't want to hear from us? Reply "unsubscribe" and we'll remove you immediately.<br>
+            This is a commercial message from <span class="placeholder">[Company Name]</span>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch 11 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 180</span>
+        <span class="touch-title">Tax Accumulation Letter</span>
+        <span class="touch-channel ch-mail">Letter</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Tax warning. Helpful, not threatening.</span>
+        <span><strong>File:</strong> letters/touch11-tax-urgency.md</span>
+      </div>
+      <div class="touch-body">
+        <div class="letter-content">
+          <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+          <p>I hope you're doing well. I've reached out a few times about the property at <span class="placeholder">{{property_address}}</span>, and I wanted to share one more piece of information that I think is worth knowing.</p>
+          <p>As you may be aware, property taxes in Harris County continue to accrue whether or not anyone is living in the property. At the current appraised value, that's roughly <strong>$<span class="placeholder">{{annual_tax_estimate}}</span> per year</strong>. If taxes go unpaid for an extended period, the county can place a lien on the property &mdash; and in some cases, properties can eventually be sold at a tax sale.</p>
+          <p>I'm not sharing this to alarm you. Most families resolve things well before that point. But I've seen situations where people didn't realize how quickly the balance was growing, and I'd rather you have the information now.</p>
+          <p>If you'd like to talk about your options &mdash; even just to understand what they are &mdash; I'm a phone call away. And if you've already got everything handled, I'm glad to hear it.</p>
+          <p class="sig">Best,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch 12 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 195</span>
+        <span class="touch-title">Check-In Text</span>
+        <span class="touch-channel ch-sms">SMS</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> One-and-done. No follow-up unless they reply.</span>
+        <span><strong>Requires:</strong> Skip-trace phone</span>
+      </div>
+      <div class="touch-body">
+        <div class="sms-mock">
+          <div class="sms-bubble">
+            Hi <span class="placeholder">{{personal_rep_first}}</span>, this is <span class="placeholder">[Your Name]</span> with <span class="placeholder">[Company Name]</span>. I've sent a few letters about the property at <span class="placeholder">{{property_address}}</span> and wanted to check in. If you'd like to talk about your options, I'm here &mdash; no pressure. Reply STOP to opt out.
+          </div>
+          <div class="sms-time">Delivered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PHASE 4: RE-ENGAGEMENT -->
+  <!-- ============================================ -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-dot" style="background: var(--phase4);"></div>
+      <h2>Phase 4 &mdash; Re-Engagement</h2>
+      <div class="phase-days">Day 365+</div>
+    </div>
+
+    <!-- Touch 13 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 365</span>
+        <span class="touch-title">Re-Engagement Letter</span>
+        <span class="touch-channel ch-mail">Letter</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> One-year check-in. Light, non-pushy.</span>
+        <span><strong>File:</strong> letters/touch13-reengagement.md</span>
+      </div>
+      <div class="touch-body">
+        <div class="letter-content">
+          <p><span class="placeholder">{{personal_rep_first}}</span>,</p>
+          <p>It's been about a year since I first reached out, and I wanted to check in one more time.</p>
+          <p>A lot can change in a year. If you've already taken care of the property at <span class="placeholder">{{property_address}}</span> &mdash; great, I'm glad things worked out. You can disregard this note.</p>
+          <p>But if the property is still on your mind, or if your situation has changed, I'm still here and still happy to help. Sometimes people reach out to me months after my first letter because the timing finally feels right. There's no expiration on my offer.</p>
+          <p>If you'd like to talk, give me a call or send a text anytime. If not, I wish you well.</p>
+          <p class="sig">All the best,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch 14 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 380</span>
+        <span class="touch-title">Follow-Up Call</span>
+        <span class="touch-channel ch-call">Call</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Final call attempt. 12+ prior touches.</span>
+        <span><strong>File:</strong> calls/script-followup.md</span>
+      </div>
+      <div class="touch-body">
+        <div class="script-block">
+          <h4>Opening</h4>
+          <div class="script-line">"Hi {{personal_rep_first}}, this is [Your Name] with [Company Name]. I've reached out a few times over the past year about the property at {{property_address}}. I wanted to check in one more time &mdash; is now an okay time for a quick conversation?"</div>
+        </div>
+        <div class="script-block">
+          <h4>If Ready to Talk About Selling</h4>
+          <div class="script-line">"Wonderful. I'd love to set up a time to talk in more detail. I can give you a sense of what the property might be worth and walk you through how the process works. What day this week works best for you?"</div>
+        </div>
+        <div class="script-block">
+          <h4>If Not Interested</h4>
+          <div class="script-line">"Understood. I appreciate your honesty, and I'm glad I could at least check in. If anything ever changes, my number is [Phone]. Take care."</div>
+          <div class="script-direction">This is the last proactive call. After this: quarterly postcard nurture only.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- ATTORNEY TRACK -->
+  <!-- ============================================ -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-dot" style="background: var(--attorney);"></div>
+      <h2>Attorney Track</h2>
+      <div class="phase-days">Parallel Sequence</div>
+    </div>
+
+    <!-- Attorney 1 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 35</span>
+        <span class="touch-title">Attorney Introduction Letter</span>
+        <span class="touch-channel ch-mail">Letter</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Professional B2B intro. Referral play.</span>
+        <span><strong>File:</strong> attorney/attorney-intro.md</span>
+      </div>
+      <div class="touch-body">
+        <div class="letter-content">
+          <p>Dear <span class="placeholder">{{attorney_name}}</span>,</p>
+          <p>My name is <span class="placeholder">[Your Name]</span> with <span class="placeholder">[Company Name]</span>. I work with families in the Houston area who are managing inherited real property &mdash; helping them understand their options and, when appropriate, facilitating a straightforward sale.</p>
+          <p>I understand that as an estate attorney, you often work with clients who inherit property they may not want or be able to maintain. In those situations, having a reliable, professional buyer available can save your clients time and reduce the burden on the estate.</p>
+          <p>Here's what I offer your clients:</p>
+          <ul>
+            <li><strong>Fair, market-based pricing</strong> &mdash; transparent valuations</li>
+            <li><strong>Any condition</strong> &mdash; no repairs, cleaning, or preparation needed</li>
+            <li><strong>Flexible timelines</strong> &mdash; I work around the probate schedule</li>
+            <li><strong>No commissions or closing costs</strong> to the seller</li>
+            <li><strong>Court-approval experience</strong> &mdash; familiar with dependent administration sales</li>
+          </ul>
+          <p>I approach every family with empathy and professionalism. I never pressure anyone into a transaction, and I'm happy to serve as a no-obligation resource for your clients.</p>
+          <p>I'd welcome the opportunity to introduce myself properly. If you'd be open to a brief phone call or coffee, I'd appreciate the chance to learn about your practice.</p>
+          <p class="sig">Respectfully,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span> &middot; <span class="placeholder">[Website]</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attorney 2 -->
+    <div class="touch">
+      <div class="touch-header">
+        <span class="touch-num">Day 65</span>
+        <span class="touch-title">Attorney Follow-Up Letter</span>
+        <span class="touch-channel ch-mail">Letter</span>
+      </div>
+      <div class="touch-meta">
+        <span><strong>Goal:</strong> Brief follow-up. Last proactive touch.</span>
+        <span><strong>File:</strong> attorney/attorney-followup.md</span>
+      </div>
+      <div class="touch-body">
+        <div class="letter-content">
+          <p>Dear <span class="placeholder">{{attorney_name}}</span>,</p>
+          <p>I sent you a letter about a month ago introducing myself and my work with families managing inherited property in the Houston area. I wanted to follow up briefly.</p>
+          <p>I know your time is valuable, so I'll keep this short: if any of your estate clients find themselves with a property they'd rather not manage, I'm available as a resource. I provide fair offers, handle properties in any condition, and work within probate timelines &mdash; including court-supervised sales.</p>
+          <p>There's no obligation and no referral fee expected. I simply want to be someone you can point your clients to when they need a straightforward option.</p>
+          <p>If you'd be open to a brief call, I can be reached at <span class="placeholder">[Phone]</span>. Otherwise, I'll keep my information on file in case the need arises for one of your clients in the future.</p>
+          <p class="sig">Respectfully,<br><span class="placeholder">[Your Name]</span><br><span class="placeholder">[Company Name]</span><br><span class="placeholder">[Phone]</span> &middot; <span class="placeholder">[Email]</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- OBJECTION HANDLING -->
+  <!-- ============================================ -->
+  <div class="divider"></div>
+
+  <div class="phase-section">
+    <div class="section-header" style="margin-bottom: 28px;">
+      <h2 style="font-size: 22px; font-weight: 600; margin-bottom: 6px;">Objection Handling</h2>
+      <p style="color: var(--text-soft); font-size: 14px;">10 most common objections with exact response language. Core principle: never argue &mdash; validate, answer, offer the exit.</p>
+    </div>
+
+    <div class="objection-card">
+      <h4>1. &ldquo;How did you get my information?&rdquo;</h4>
+      <div class="why">They feel watched. Most common objection.</div>
+      <div class="response">"That's a fair question. Property ownership records in Harris County are public information &mdash; anyone can look them up at the county clerk's office. I work with families who are managing inherited property, so I keep an eye on those records to see if there's anyone I might be able to help. I understand if this feels unexpected, and I apologize if it caught you off guard."</div>
+    </div>
+
+    <div class="objection-card">
+      <h4>2. &ldquo;We're not selling.&rdquo;</h4>
+      <div class="why">Default defensive response. Many convert later.</div>
+      <div class="response">"That's completely fine &mdash; not everyone does, and there's no wrong answer. I just wanted to make sure you knew there were options available if your situation ever changes. Can I leave you my number in case you ever want to talk? No pressure at all."</div>
+    </div>
+
+    <div class="objection-card">
+      <h4>3. &ldquo;I already have a realtor.&rdquo;</h4>
+      <div class="why">May have an agent or may be brushing you off.</div>
+      <div class="response">"That's great &mdash; having a professional on your side is always smart. I hope it goes smoothly for you. My approach is a little different from a traditional listing &mdash; I can typically close faster and handle properties in any condition &mdash; but it sounds like you're in good hands. If anything changes or the listing doesn't work out, feel free to reach out anytime."</div>
+    </div>
+
+    <div class="objection-card">
+      <h4>4. &ldquo;What are you going to offer me?&rdquo;</h4>
+      <div class="why">Buying signal &mdash; they're interested.</div>
+      <div class="response">"I appreciate you asking. I don't want to throw out a number without understanding the full picture &mdash; that wouldn't be fair to you. What I'd like to do is learn a little more about the property and your situation, and then put together a fair offer based on the condition and the market. Would you be open to a quick conversation about the property?"</div>
+    </div>
+
+    <div class="objection-card">
+      <h4>5. &ldquo;This is too soon. We're still grieving.&rdquo;</h4>
+      <div class="why">They're telling the truth. Respect it fully.</div>
+      <div class="response">"I'm truly sorry for your loss, and I apologize if my timing was off. The last thing I want to do is add to what you're going through. Please take all the time you need. I'll hold off on reaching out, and if you ever want to talk &mdash; even if it's a year from now &mdash; my number is [Phone]. I wish you and your family peace."</div>
+    </div>
+
+    <div class="objection-card">
+      <h4>6. &ldquo;I need to talk to my family first.&rdquo;</h4>
+      <div class="why">Multiple decision-makers. Common in heirship.</div>
+      <div class="response">"Absolutely &mdash; family decisions should be made together. Take all the time you need. If it would help, I'm happy to speak with the whole family at once, or I can send some information that you can share with them. Whatever works best."</div>
+    </div>
+
+    <div class="objection-card">
+      <h4>7. &ldquo;I don't trust investors.&rdquo;</h4>
+      <div class="why">They've been burned or seen negative media.</div>
+      <div class="response">"I understand that concern, and honestly, there are people in this business who give it a bad name. I can't speak for anyone else, but here's what I can tell you: I'm local, I use my real name, and I'm happy to provide references from other families I've worked with. You can also look up my company at [Website]. I'd rather earn your trust than ask for it."</div>
+    </div>
+
+    <div class="objection-card">
+      <h4>8. &ldquo;The property is worth way more than you'd offer.&rdquo;</h4>
+      <div class="why">They've seen Zillow or the appraised value.</div>
+      <div class="response">"You might be right &mdash; and I wouldn't want to undervalue your property. What I offer is based on the current condition and the market, and I factor in the convenience and speed of the process. I cover closing costs, there are no commissions, and I can close on your timeline. That said, if you'd net more going the traditional route, I'd encourage you to do that. I'm not the right fit for every situation, and that's okay."</div>
+    </div>
+
+    <div class="objection-card">
+      <h4>9. &ldquo;I want to keep the property as a rental.&rdquo;</h4>
+      <div class="why">They see income potential.</div>
+      <div class="response">"That can be a great option if it makes sense financially. Have you had a chance to look at what it would take to get the property rent-ready? Things like repairs, insurance, property management, and ongoing maintenance can add up. If you've run those numbers and it works, I think that's a solid plan. If you'd like a second opinion on what those costs might look like, I'm happy to help &mdash; even if it means I'm helping you keep the property."</div>
+    </div>
+
+    <div class="objection-card">
+      <h4>10. &ldquo;Send me something in writing.&rdquo;</h4>
+      <div class="why">Positive signal &mdash; they want to review at their pace.</div>
+      <div class="response">"Absolutely &mdash; I'll get something out to you this week. What's the best address to send it to? ... Great. I'll put together a brief overview of who I am and how the process works. No obligation &mdash; just information for you to review at your own pace. And my phone number will be on there if you have any questions."</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span class="footer-brand">Probate Lead Engine</span> &mdash; Outreach Content System &mdash; Harris County, TX<br>
+    <span style="font-size: 12px; color: var(--text-muted); margin-top: 4px; display: inline-block;">All placeholders use [brackets] and {{variables}}. White-label ready.</span>
+  </div>
+
+</div>
+
+<script>
+function toggleVariants(btn) {
+  btn.classList.toggle('open');
+  const content = btn.nextElementSibling;
+  content.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
